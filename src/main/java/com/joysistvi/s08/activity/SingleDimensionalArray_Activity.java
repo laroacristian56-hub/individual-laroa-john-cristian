@@ -7,7 +7,7 @@ public class SingleDimensionalArray_Activity {
         Scanner input = new Scanner(System.in);
         int[] numbers = new int[5];
         int num = 0;
-        float average = 0;
+        double average = 0;
         int high = 0;
 
         for (int i = 0; i < numbers.length; i++) {
@@ -34,7 +34,7 @@ public class SingleDimensionalArray_Activity {
 
         }
 
-        average = num / numbers.length;
+        average = (double)num / numbers.length;
 
         System.out.printf("\nSum: %d", num);
         System.out.printf("\nAverage: %.1f \n", average);
