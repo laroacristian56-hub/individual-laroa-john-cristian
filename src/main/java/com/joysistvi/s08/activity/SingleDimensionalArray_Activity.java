@@ -27,11 +27,9 @@ public class SingleDimensionalArray_Activity {
             }
         }
 
-
         System.out.printf("\nNumbers entered: ");
         for (int number : numbers) {
             System.out.print(number + " ");
-
         }
 
         average = (double)num / numbers.length;
