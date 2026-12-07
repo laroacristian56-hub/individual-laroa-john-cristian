@@ -1,6 +1,4 @@
-
 package com.joysistvi.s09.activity;
-
 import java.util.Scanner;
 
 public class GradesAverageReport_Activity {
@@ -73,7 +71,6 @@ public class GradesAverageReport_Activity {
             }
 
             double average = total / numberOfSubjects;
-
             System.out.printf("%-10.2f%n", average);
 
         }
