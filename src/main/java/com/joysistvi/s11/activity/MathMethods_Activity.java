@@ -59,7 +59,7 @@ public class MathMethods_Activity {
 
         // Math.random()
         // Generates a random whole number from 1 to 10.
-        int raffleNumber = (int) (Math.random() * 6) + 1;
+        int raffleNumber = (int) (Math.random() * 10) + 1;
 
         System.out.println("\n9. RAFFLE NUMBER");
         System.out.println("Your Raffle Number: " + raffleNumber);
