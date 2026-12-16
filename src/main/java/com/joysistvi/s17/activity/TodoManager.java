@@ -133,6 +133,7 @@ public class TodoManager {
         }
     }
 
+
     public static void removeTask() {
         if (tasks.isEmpty()) {
             System.out.println("No tasks yet.");
@@ -144,12 +145,13 @@ public class TodoManager {
         int taskNumber = getInput("Enter task number to remove: ");
 
         if (taskNumber >= 1 && taskNumber <= tasks.size()) {
-            String removedTask = tasks.remove(taskNumber - 1);
-            System.out.println("Task removed: " + removedTask);
+            tasks.remove(taskNumber - 1);
+            System.out.println("Task removed.");
         } else {
             System.out.println("Invalid task number.");
         }
     }
+
 
     public static void clearTasks() {
         if (tasks.isEmpty()) {
