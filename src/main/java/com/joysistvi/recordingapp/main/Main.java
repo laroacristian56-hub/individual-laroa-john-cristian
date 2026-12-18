@@ -18,6 +18,20 @@ public class Main {
         viewAllSongs();
         viewAllArchivedAlbums();
         viewAllArchivedSongs();
+
+        // Examples: replace IDs with values from your own database.
+        // searchAlbum("Ben");
+        // searchSongs("Harana");
+        // archiveAlbum(6);
+        // restoreAlbum(6);
+        // archiveSong(21);
+        // restoreSong(21);
+        // createAlbum("Test Album", 2026, 1);
+        // updateAlbum(6, "Updated Album", 2026, 1);
+        // createSong("Test Song", "Pop", "3:45", 6);
+        // updateSong(21, "Updated Song", "Pop", "3:50", 6);
+        // deleteSong(21);
+        // deleteAlbum(6);
     }
 
     static Connection connect() throws SQLException {
@@ -34,9 +48,14 @@ public class Main {
              ResultSet rs = stmt.executeQuery(query)) {
 
             System.out.println("\n--- Artists ---");
+            boolean found = false;
             while (rs.next()) {
+                found = true;
                 System.out.println("ID: " + rs.getInt("id")
                         + " | Name: " + rs.getString("name"));
+            }
+            if (!found) {
+                System.out.println("No artists found.");
             }
         } catch (SQLException e) {
             printSqlError("viewArtist", e);
@@ -117,11 +136,16 @@ public class Main {
              ResultSet rs = stmt.executeQuery(query)) {
 
             System.out.println("\n--- Albums ---");
+            boolean found = false;
             while (rs.next()) {
+                found = true;
                 System.out.println("ID: " + rs.getInt("id")
                         + " | Name: " + rs.getString("name")
                         + " | Year: " + rs.getInt("year")
                         + " | Artist: " + rs.getString("artist_name"));
+            }
+            if (!found) {
+                System.out.println("No active albums found.");
             }
         } catch (SQLException e) {
             printSqlError("viewAllAlbums", e);
@@ -129,8 +153,7 @@ public class Main {
     }
 
     static void createAlbum(String name, int year, int artistId) {
-        String query = "INSERT INTO albums (name, year, artist_id, is_archived) "
-                + "VALUES (?, ?, ?, 0)";
+        String query = "INSERT INTO albums (name, year, artist_id) VALUES (?, ?, ?)";
 
         try (Connection conn = connect();
              PreparedStatement stmt = conn.prepareStatement(query)) {
@@ -152,8 +175,7 @@ public class Main {
     }
 
     static void updateAlbum(int id, String name, int year, int artistId) {
-        String query = "UPDATE albums SET name = ?, year = ?, artist_id = ? "
-                + "WHERE id = ? AND is_archived = 0";
+        String query = "UPDATE albums SET name = ?, year = ?, artist_id = ? WHERE id = ?";
 
         try (Connection conn = connect();
              PreparedStatement stmt = conn.prepareStatement(query)) {
@@ -168,7 +190,7 @@ public class Main {
                 System.out.println("Album updated successfully.");
                 viewAllAlbums();
             } else {
-                System.out.println("No active album found with ID " + id + ".");
+                System.out.println("No album found with ID " + id + ".");
             }
         } catch (SQLException e) {
             printSqlError("updateAlbum", e);
@@ -195,7 +217,6 @@ public class Main {
         }
     }
 
-    // Singular method name is included for the CodeGo checker.
     static void searchAlbum(String keyword) {
         String query = "SELECT albums.id, albums.name, albums.year, "
                 + "artists.name AS artist_name "
@@ -209,11 +230,16 @@ public class Main {
             stmt.setString(1, "%" + keyword + "%");
             try (ResultSet rs = stmt.executeQuery()) {
                 System.out.println("\n--- Album Search ---");
+                boolean found = false;
                 while (rs.next()) {
+                    found = true;
                     System.out.println("ID: " + rs.getInt("id")
                             + " | Name: " + rs.getString("name")
                             + " | Year: " + rs.getInt("year")
                             + " | Artist: " + rs.getString("artist_name"));
+                }
+                if (!found) {
+                    System.out.println("No matching albums found for \"" + keyword + "\".");
                 }
             }
         } catch (SQLException e) {
@@ -221,13 +247,8 @@ public class Main {
         }
     }
 
-    // Alias retained for instructions that use the plural method name.
     static void searchAlbums(String keyword) {
         searchAlbum(keyword);
-    }
-
-    static void viewArchivedAlbums() {
-        viewAllArchivedAlbums();
     }
 
     static void viewAllArchivedAlbums() {
@@ -241,20 +262,28 @@ public class Main {
              ResultSet rs = stmt.executeQuery(query)) {
 
             System.out.println("\n--- Archived Albums ---");
+            boolean found = false;
             while (rs.next()) {
+                found = true;
                 System.out.println("ID: " + rs.getInt("id")
                         + " | Name: " + rs.getString("name")
                         + " | Year: " + rs.getInt("year")
                         + " | Artist: " + rs.getString("artist_name"));
+            }
+            if (!found) {
+                System.out.println("No archived albums found.");
             }
         } catch (SQLException e) {
             printSqlError("viewAllArchivedAlbums", e);
         }
     }
 
+    static void viewArchivedAlbums() {
+        viewAllArchivedAlbums();
+    }
+
     static void archiveAlbum(int id) {
-        String query = "UPDATE albums SET is_archived = 1 "
-                + "WHERE id = ? AND is_archived = 0";
+        String query = "UPDATE albums SET is_archived = 1 WHERE id = ?";
 
         try (Connection conn = connect();
              PreparedStatement stmt = conn.prepareStatement(query)) {
@@ -266,7 +295,7 @@ public class Main {
                 System.out.println("Album archived successfully.");
                 viewAllAlbums();
             } else {
-                System.out.println("No active album found with ID " + id + ".");
+                System.out.println("No album found with ID " + id + ".");
             }
         } catch (SQLException e) {
             printSqlError("archiveAlbum", e);
@@ -274,8 +303,7 @@ public class Main {
     }
 
     static void restoreAlbum(int id) {
-        String query = "UPDATE albums SET is_archived = 0 "
-                + "WHERE id = ? AND is_archived = 1";
+        String query = "UPDATE albums SET is_archived = 0 WHERE id = ?";
 
         try (Connection conn = connect();
              PreparedStatement stmt = conn.prepareStatement(query)) {
@@ -287,7 +315,7 @@ public class Main {
                 System.out.println("Album restored successfully.");
                 viewAllAlbums();
             } else {
-                System.out.println("No archived album found with ID " + id + ".");
+                System.out.println("No album found with ID " + id + ".");
             }
         } catch (SQLException e) {
             printSqlError("restoreAlbum", e);
@@ -298,7 +326,7 @@ public class Main {
 
     static void viewAllSongs() {
         String query = "SELECT songs.id, songs.title, songs.genre, songs.length, "
-                + "albums.name AS album_name "
+                + "songs.is_archived, albums.name AS album_name "
                 + "FROM songs JOIN albums ON songs.album_id = albums.id "
                 + "WHERE songs.is_archived = 0 ORDER BY songs.id";
 
@@ -307,12 +335,18 @@ public class Main {
              ResultSet rs = stmt.executeQuery(query)) {
 
             System.out.println("\n--- Songs ---");
+            boolean found = false;
             while (rs.next()) {
+                found = true;
                 System.out.println("ID: " + rs.getInt("id")
                         + " | Title: " + rs.getString("title")
                         + " | Genre: " + rs.getString("genre")
                         + " | Length: " + rs.getString("length")
+                        + " | Archived: " + rs.getInt("is_archived")
                         + " | Album: " + rs.getString("album_name"));
+            }
+            if (!found) {
+                System.out.println("No active songs found.");
             }
         } catch (SQLException e) {
             printSqlError("viewAllSongs", e);
@@ -320,8 +354,7 @@ public class Main {
     }
 
     static void createSong(String title, String genre, String length, int albumId) {
-        String query = "INSERT INTO songs (title, genre, length, album_id, is_archived) "
-                + "VALUES (?, ?, ?, ?, 0)";
+        String query = "INSERT INTO songs (title, genre, length, album_id) VALUES (?, ?, ?, ?)";
 
         try (Connection conn = connect();
              PreparedStatement stmt = conn.prepareStatement(query)) {
@@ -344,8 +377,7 @@ public class Main {
     }
 
     static void updateSong(int id, String title, String genre, String length, int albumId) {
-        String query = "UPDATE songs SET title = ?, genre = ?, length = ?, album_id = ? "
-                + "WHERE id = ? AND is_archived = 0";
+        String query = "UPDATE songs SET title = ?, genre = ?, length = ?, album_id = ? WHERE id = ?";
 
         try (Connection conn = connect();
              PreparedStatement stmt = conn.prepareStatement(query)) {
@@ -361,7 +393,7 @@ public class Main {
                 System.out.println("Song updated successfully.");
                 viewAllSongs();
             } else {
-                System.out.println("No active song found with ID " + id + ".");
+                System.out.println("No song found with ID " + id + ".");
             }
         } catch (SQLException e) {
             printSqlError("updateSong", e);
@@ -401,12 +433,17 @@ public class Main {
             stmt.setString(1, "%" + keyword + "%");
             try (ResultSet rs = stmt.executeQuery()) {
                 System.out.println("\n--- Song Search ---");
+                boolean found = false;
                 while (rs.next()) {
+                    found = true;
                     System.out.println("ID: " + rs.getInt("id")
                             + " | Title: " + rs.getString("title")
                             + " | Genre: " + rs.getString("genre")
                             + " | Length: " + rs.getString("length")
                             + " | Album: " + rs.getString("album_name"));
+                }
+                if (!found) {
+                    System.out.println("No matching songs found for \"" + keyword + "\".");
                 }
             }
         } catch (SQLException e) {
@@ -414,13 +451,9 @@ public class Main {
         }
     }
 
-    static void viewArchivedSongs() {
-        viewAllArchivedSongs();
-    }
-
     static void viewAllArchivedSongs() {
         String query = "SELECT songs.id, songs.title, songs.genre, songs.length, "
-                + "albums.name AS album_name "
+                + "songs.is_archived, albums.name AS album_name "
                 + "FROM songs JOIN albums ON songs.album_id = albums.id "
                 + "WHERE songs.is_archived = 1 ORDER BY songs.id";
 
@@ -429,21 +462,30 @@ public class Main {
              ResultSet rs = stmt.executeQuery(query)) {
 
             System.out.println("\n--- Archived Songs ---");
+            boolean found = false;
             while (rs.next()) {
+                found = true;
                 System.out.println("ID: " + rs.getInt("id")
                         + " | Title: " + rs.getString("title")
                         + " | Genre: " + rs.getString("genre")
                         + " | Length: " + rs.getString("length")
+                        + " | Archived: " + rs.getInt("is_archived")
                         + " | Album: " + rs.getString("album_name"));
+            }
+            if (!found) {
+                System.out.println("No archived songs found.");
             }
         } catch (SQLException e) {
             printSqlError("viewAllArchivedSongs", e);
         }
     }
 
+    static void viewArchivedSongs() {
+        viewAllArchivedSongs();
+    }
+
     static void archiveSong(int id) {
-        String query = "UPDATE songs SET is_archived = 1 "
-                + "WHERE id = ? AND is_archived = 0";
+        String query = "UPDATE songs SET is_archived = 1 WHERE id = ?";
 
         try (Connection conn = connect();
              PreparedStatement stmt = conn.prepareStatement(query)) {
@@ -455,7 +497,7 @@ public class Main {
                 System.out.println("Song archived successfully.");
                 viewAllSongs();
             } else {
-                System.out.println("No active song found with ID " + id + ".");
+                System.out.println("No song found with ID " + id + ".");
             }
         } catch (SQLException e) {
             printSqlError("archiveSong", e);
@@ -463,8 +505,7 @@ public class Main {
     }
 
     static void restoreSong(int id) {
-        String query = "UPDATE songs SET is_archived = 0 "
-                + "WHERE id = ? AND is_archived = 1";
+        String query = "UPDATE songs SET is_archived = 0 WHERE id = ?";
 
         try (Connection conn = connect();
              PreparedStatement stmt = conn.prepareStatement(query)) {
@@ -476,7 +517,7 @@ public class Main {
                 System.out.println("Song restored successfully.");
                 viewAllSongs();
             } else {
-                System.out.println("No archived song found with ID " + id + ".");
+                System.out.println("No song found with ID " + id + ".");
             }
         } catch (SQLException e) {
             printSqlError("restoreSong", e);
