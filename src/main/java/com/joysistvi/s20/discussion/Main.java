@@ -419,7 +419,7 @@ public class Main {
         }
     }
 
-    static void searchSongs(String keyword) {
+    static void searchSong(String keyword) {
         String query = "SELECT songs.id, songs.title, songs.genre, songs.length, "
                 + "albums.name AS album_name "
                 + "FROM songs JOIN albums ON songs.album_id = albums.id "
@@ -446,8 +446,12 @@ public class Main {
                 }
             }
         } catch (SQLException e) {
-            printSqlError("searchSongs", e);
+            printSqlError("searchSong", e);
         }
+    }
+
+    static void searchSongs(String keyword) {
+        searchSong(keyword);
     }
 
     static void viewAllArchivedSongs() {
