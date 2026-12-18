@@ -21,7 +21,7 @@ public class Main {
         return DriverManager.getConnection(url, username, password);
     }
 
-    static void viewAllAlbums() {
+    public static void viewAllAlbums() {
 
         String query =
                 "SELECT albums.id, albums.name, albums.year, " +
@@ -61,7 +61,7 @@ public class Main {
         }
     }
 
-    static void createAlbum(String name, int year, int artistId) {
+    public static void createAlbum(String name, int year, int artistId) {
 
         String query =
                 "INSERT INTO albums (name, year, artist_id) VALUES (?, ?, ?)";
@@ -87,7 +87,7 @@ public class Main {
         }
     }
 
-    static void updateAlbum(int id, String name, int year, int artistId) {
+    public static void updateAlbum(int id, String name, int year, int artistId) {
 
         String query =
                 "UPDATE albums SET name = ?, year = ?, artist_id = ? WHERE id = ?";
@@ -114,7 +114,7 @@ public class Main {
         }
     }
 
-    static void deleteAlbum(int id) {
+    public static void deleteAlbum(int id) {
 
         String query = "DELETE FROM albums WHERE id = ?";
 
@@ -139,7 +139,7 @@ public class Main {
         }
     }
 
-    static void searchAlbums(String keyword) {
+    public static void searchAlbums(String keyword) {
 
         String query =
                 "SELECT albums.id, albums.name, albums.year, " +
@@ -182,7 +182,7 @@ public class Main {
         }
     }
 
-    static void viewArchivedAlbums() {
+    public static void viewArchivedAlbums() {
 
         String query =
                 "SELECT albums.id, albums.name, albums.year, " +
@@ -221,7 +221,7 @@ public class Main {
         }
     }
 
-    static void archiveAlbum(int id) {
+    public static void archiveAlbum(int id) {
 
         String query =
                 "UPDATE albums SET is_archived = 1 " +
@@ -247,7 +247,7 @@ public class Main {
         }
     }
 
-    static void restoreAlbum(int id) {
+    public static void restoreAlbum(int id) {
 
         String query =
                 "UPDATE albums SET is_archived = 0 " +
@@ -273,7 +273,7 @@ public class Main {
         }
     }
 
-    static void viewAllSongs() {
+    public static void viewAllSongs() {
 
         String query =
                 "SELECT songs.id, songs.title, songs.genre, songs.length, " +
@@ -314,7 +314,7 @@ public class Main {
         }
     }
 
-    static void createSong(
+    public static void createSong(
             String title, String genre, String length, int albumId) {
 
         String query =
@@ -343,7 +343,7 @@ public class Main {
         }
     }
 
-    static void updateSong(
+    public static void updateSong(
             int id, String title, String genre, String length, int albumId) {
 
         String query =
@@ -373,7 +373,7 @@ public class Main {
         }
     }
 
-    static void deleteSong(int id) {
+    public static void deleteSong(int id) {
 
         String query = "DELETE FROM songs WHERE id = ?";
 
@@ -396,7 +396,7 @@ public class Main {
         }
     }
 
-    static void searchSongs(String keyword) {
+    public static void searchSongs(String keyword) {
 
         String query =
                 "SELECT songs.id, songs.title, songs.genre, songs.length, " +
@@ -440,7 +440,7 @@ public class Main {
         }
     }
 
-    static void viewArchivedSongs() {
+    public static void viewArchivedSongs() {
 
         String query =
                 "SELECT songs.id, songs.title, songs.genre, songs.length, " +
@@ -480,7 +480,7 @@ public class Main {
         }
     }
 
-    static void archiveSong(int id) {
+    public static void archiveSong(int id) {
 
         String query =
                 "UPDATE songs SET is_archived = 1 " +
@@ -505,7 +505,7 @@ public class Main {
         }
     }
 
-    static void restoreSong(int id) {
+    public static void restoreSong(int id) {
 
         String query =
                 "UPDATE songs SET is_archived = 0 " +
