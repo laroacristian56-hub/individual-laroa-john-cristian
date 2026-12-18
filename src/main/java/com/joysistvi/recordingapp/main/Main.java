@@ -1,4 +1,5 @@
-package com.joysistvi.s20.activity;
+package com.joysistvi.recordingapp.main;
+
 import java.sql.*;
 
 public class Main {
@@ -24,10 +25,10 @@ public class Main {
 
         String query =
                 "SELECT albums.id, albums.name, albums.year, " +
-                        "artists.name AS artist_name " +
-                        "FROM albums " +
-                        "JOIN artists ON albums.artist_id = artists.id " +
-                        "WHERE albums.is_archived = 0";
+                "artists.name AS artist_name " +
+                "FROM albums " +
+                "JOIN artists ON albums.artist_id = artists.id " +
+                "WHERE albums.is_archived = 0";
 
         System.out.println("\n========== ACTIVE ALBUMS ==========");
 
@@ -60,7 +61,7 @@ public class Main {
         }
     }
 
-    public static void createAlbum(String name, int year, int artistId) {
+    static void createAlbum(String name, int year, int artistId) {
 
         String query =
                 "INSERT INTO albums (name, year, artist_id) VALUES (?, ?, ?)";
@@ -86,7 +87,7 @@ public class Main {
         }
     }
 
-    public static void updateAlbum(int id, String name, int year, int artistId) {
+    static void updateAlbum(int id, String name, int year, int artistId) {
 
         String query =
                 "UPDATE albums SET name = ?, year = ?, artist_id = ? WHERE id = ?";
@@ -113,7 +114,7 @@ public class Main {
         }
     }
 
-    public static void deleteAlbum(int id) {
+    static void deleteAlbum(int id) {
 
         String query = "DELETE FROM albums WHERE id = ?";
 
@@ -138,14 +139,14 @@ public class Main {
         }
     }
 
-    public static void searchAlbums(String keyword) {
+    static void searchAlbums(String keyword) {
 
         String query =
                 "SELECT albums.id, albums.name, albums.year, " +
-                        "artists.name AS artist_name " +
-                        "FROM albums " +
-                        "JOIN artists ON albums.artist_id = artists.id " +
-                        "WHERE albums.name LIKE ? AND albums.is_archived = 0";
+                "artists.name AS artist_name " +
+                "FROM albums " +
+                "JOIN artists ON albums.artist_id = artists.id " +
+                "WHERE albums.name LIKE ? AND albums.is_archived = 0";
 
         System.out.println("\n========== ALBUM SEARCH ==========");
 
@@ -181,14 +182,14 @@ public class Main {
         }
     }
 
-    public static void viewArchivedAlbums() {
+    static void viewArchivedAlbums() {
 
         String query =
                 "SELECT albums.id, albums.name, albums.year, " +
-                        "artists.name AS artist_name " +
-                        "FROM albums " +
-                        "JOIN artists ON albums.artist_id = artists.id " +
-                        "WHERE albums.is_archived = 1";
+                "artists.name AS artist_name " +
+                "FROM albums " +
+                "JOIN artists ON albums.artist_id = artists.id " +
+                "WHERE albums.is_archived = 1";
 
         System.out.println("\n========== ARCHIVED ALBUMS ==========");
 
@@ -220,11 +221,11 @@ public class Main {
         }
     }
 
-    public static void archiveAlbum(int id) {
+    static void archiveAlbum(int id) {
 
         String query =
                 "UPDATE albums SET is_archived = 1 " +
-                        "WHERE id = ? AND is_archived = 0";
+                "WHERE id = ? AND is_archived = 0";
 
         try (Connection conn = connect();
              PreparedStatement prep = conn.prepareStatement(query)) {
@@ -246,11 +247,11 @@ public class Main {
         }
     }
 
-    public static void restoreAlbum(int id) {
+    static void restoreAlbum(int id) {
 
         String query =
                 "UPDATE albums SET is_archived = 0 " +
-                        "WHERE id = ? AND is_archived = 1";
+                "WHERE id = ? AND is_archived = 1";
 
         try (Connection conn = connect();
              PreparedStatement prep = conn.prepareStatement(query)) {
@@ -276,10 +277,10 @@ public class Main {
 
         String query =
                 "SELECT songs.id, songs.title, songs.genre, songs.length, " +
-                        "songs.is_archived, albums.name AS album_name " +
-                        "FROM songs " +
-                        "JOIN albums ON songs.album_id = albums.id " +
-                        "WHERE songs.is_archived = 0";
+                "songs.is_archived, albums.name AS album_name " +
+                "FROM songs " +
+                "JOIN albums ON songs.album_id = albums.id " +
+                "WHERE songs.is_archived = 0";
 
         System.out.println("\n========== ACTIVE SONGS ==========");
 
@@ -313,12 +314,12 @@ public class Main {
         }
     }
 
-    public static void createSong(
+    static void createSong(
             String title, String genre, String length, int albumId) {
 
         String query =
                 "INSERT INTO songs (title, genre, length, album_id) " +
-                        "VALUES (?, ?, ?, ?)";
+                "VALUES (?, ?, ?, ?)";
 
         try (Connection conn = connect();
              PreparedStatement prep = conn.prepareStatement(query)) {
@@ -342,12 +343,12 @@ public class Main {
         }
     }
 
-    public static void updateSong(
+    static void updateSong(
             int id, String title, String genre, String length, int albumId) {
 
         String query =
                 "UPDATE songs SET title = ?, genre = ?, length = ?, " +
-                        "album_id = ? WHERE id = ?";
+                "album_id = ? WHERE id = ?";
 
         try (Connection conn = connect();
              PreparedStatement prep = conn.prepareStatement(query)) {
@@ -372,7 +373,7 @@ public class Main {
         }
     }
 
-    public static void deleteSong(int id) {
+    static void deleteSong(int id) {
 
         String query = "DELETE FROM songs WHERE id = ?";
 
@@ -395,14 +396,14 @@ public class Main {
         }
     }
 
-    public static void searchSongs(String keyword) {
+    static void searchSongs(String keyword) {
 
         String query =
                 "SELECT songs.id, songs.title, songs.genre, songs.length, " +
-                        "albums.name AS album_name " +
-                        "FROM songs " +
-                        "JOIN albums ON songs.album_id = albums.id " +
-                        "WHERE songs.title LIKE ? AND songs.is_archived = 0";
+                "albums.name AS album_name " +
+                "FROM songs " +
+                "JOIN albums ON songs.album_id = albums.id " +
+                "WHERE songs.title LIKE ? AND songs.is_archived = 0";
 
         System.out.println("\n========== SONG SEARCH ==========");
 
@@ -439,14 +440,14 @@ public class Main {
         }
     }
 
-    public static void viewArchivedSongs() {
+    static void viewArchivedSongs() {
 
         String query =
                 "SELECT songs.id, songs.title, songs.genre, songs.length, " +
-                        "songs.is_archived, albums.name AS album_name " +
-                        "FROM songs " +
-                        "JOIN albums ON songs.album_id = albums.id " +
-                        "WHERE songs.is_archived = 1";
+                "songs.is_archived, albums.name AS album_name " +
+                "FROM songs " +
+                "JOIN albums ON songs.album_id = albums.id " +
+                "WHERE songs.is_archived = 1";
 
         System.out.println("\n========== ARCHIVED SONGS ==========");
 
@@ -479,11 +480,11 @@ public class Main {
         }
     }
 
-    public static void archiveSong(int id) {
+    static void archiveSong(int id) {
 
         String query =
                 "UPDATE songs SET is_archived = 1 " +
-                        "WHERE id = ? AND is_archived = 0";
+                "WHERE id = ? AND is_archived = 0";
 
         try (Connection conn = connect();
              PreparedStatement prep = conn.prepareStatement(query)) {
@@ -504,11 +505,11 @@ public class Main {
         }
     }
 
-    public static void restoreSong(int id) {
+    static void restoreSong(int id) {
 
         String query =
                 "UPDATE songs SET is_archived = 0 " +
-                        "WHERE id = ? AND is_archived = 1";
+                "WHERE id = ? AND is_archived = 1";
 
         try (Connection conn = connect();
              PreparedStatement prep = conn.prepareStatement(query)) {
