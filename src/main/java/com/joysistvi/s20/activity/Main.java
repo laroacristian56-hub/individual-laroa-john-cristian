@@ -1,5 +1,4 @@
-package com.joysistvi.recordingapp.main;
-
+package com.joysistvi.s20.activity;
 import java.sql.*;
 
 public class Main {
@@ -25,10 +24,10 @@ public class Main {
 
         String query =
                 "SELECT albums.id, albums.name, albums.year, " +
-                "artists.name AS artist_name " +
-                "FROM albums " +
-                "JOIN artists ON albums.artist_id = artists.id " +
-                "WHERE albums.is_archived = 0";
+                        "artists.name AS artist_name " +
+                        "FROM albums " +
+                        "JOIN artists ON albums.artist_id = artists.id " +
+                        "WHERE albums.is_archived = 0";
 
         System.out.println("\n========== ACTIVE ALBUMS ==========");
 
@@ -143,10 +142,10 @@ public class Main {
 
         String query =
                 "SELECT albums.id, albums.name, albums.year, " +
-                "artists.name AS artist_name " +
-                "FROM albums " +
-                "JOIN artists ON albums.artist_id = artists.id " +
-                "WHERE albums.name LIKE ? AND albums.is_archived = 0";
+                        "artists.name AS artist_name " +
+                        "FROM albums " +
+                        "JOIN artists ON albums.artist_id = artists.id " +
+                        "WHERE albums.name LIKE ? AND albums.is_archived = 0";
 
         System.out.println("\n========== ALBUM SEARCH ==========");
 
@@ -186,10 +185,10 @@ public class Main {
 
         String query =
                 "SELECT albums.id, albums.name, albums.year, " +
-                "artists.name AS artist_name " +
-                "FROM albums " +
-                "JOIN artists ON albums.artist_id = artists.id " +
-                "WHERE albums.is_archived = 1";
+                        "artists.name AS artist_name " +
+                        "FROM albums " +
+                        "JOIN artists ON albums.artist_id = artists.id " +
+                        "WHERE albums.is_archived = 1";
 
         System.out.println("\n========== ARCHIVED ALBUMS ==========");
 
@@ -225,7 +224,7 @@ public class Main {
 
         String query =
                 "UPDATE albums SET is_archived = 1 " +
-                "WHERE id = ? AND is_archived = 0";
+                        "WHERE id = ? AND is_archived = 0";
 
         try (Connection conn = connect();
              PreparedStatement prep = conn.prepareStatement(query)) {
@@ -251,7 +250,7 @@ public class Main {
 
         String query =
                 "UPDATE albums SET is_archived = 0 " +
-                "WHERE id = ? AND is_archived = 1";
+                        "WHERE id = ? AND is_archived = 1";
 
         try (Connection conn = connect();
              PreparedStatement prep = conn.prepareStatement(query)) {
@@ -277,10 +276,10 @@ public class Main {
 
         String query =
                 "SELECT songs.id, songs.title, songs.genre, songs.length, " +
-                "songs.is_archived, albums.name AS album_name " +
-                "FROM songs " +
-                "JOIN albums ON songs.album_id = albums.id " +
-                "WHERE songs.is_archived = 0";
+                        "songs.is_archived, albums.name AS album_name " +
+                        "FROM songs " +
+                        "JOIN albums ON songs.album_id = albums.id " +
+                        "WHERE songs.is_archived = 0";
 
         System.out.println("\n========== ACTIVE SONGS ==========");
 
@@ -319,7 +318,7 @@ public class Main {
 
         String query =
                 "INSERT INTO songs (title, genre, length, album_id) " +
-                "VALUES (?, ?, ?, ?)";
+                        "VALUES (?, ?, ?, ?)";
 
         try (Connection conn = connect();
              PreparedStatement prep = conn.prepareStatement(query)) {
@@ -348,7 +347,7 @@ public class Main {
 
         String query =
                 "UPDATE songs SET title = ?, genre = ?, length = ?, " +
-                "album_id = ? WHERE id = ?";
+                        "album_id = ? WHERE id = ?";
 
         try (Connection conn = connect();
              PreparedStatement prep = conn.prepareStatement(query)) {
@@ -400,10 +399,10 @@ public class Main {
 
         String query =
                 "SELECT songs.id, songs.title, songs.genre, songs.length, " +
-                "albums.name AS album_name " +
-                "FROM songs " +
-                "JOIN albums ON songs.album_id = albums.id " +
-                "WHERE songs.title LIKE ? AND songs.is_archived = 0";
+                        "albums.name AS album_name " +
+                        "FROM songs " +
+                        "JOIN albums ON songs.album_id = albums.id " +
+                        "WHERE songs.title LIKE ? AND songs.is_archived = 0";
 
         System.out.println("\n========== SONG SEARCH ==========");
 
@@ -444,10 +443,10 @@ public class Main {
 
         String query =
                 "SELECT songs.id, songs.title, songs.genre, songs.length, " +
-                "songs.is_archived, albums.name AS album_name " +
-                "FROM songs " +
-                "JOIN albums ON songs.album_id = albums.id " +
-                "WHERE songs.is_archived = 1";
+                        "songs.is_archived, albums.name AS album_name " +
+                        "FROM songs " +
+                        "JOIN albums ON songs.album_id = albums.id " +
+                        "WHERE songs.is_archived = 1";
 
         System.out.println("\n========== ARCHIVED SONGS ==========");
 
@@ -484,7 +483,7 @@ public class Main {
 
         String query =
                 "UPDATE songs SET is_archived = 1 " +
-                "WHERE id = ? AND is_archived = 0";
+                        "WHERE id = ? AND is_archived = 0";
 
         try (Connection conn = connect();
              PreparedStatement prep = conn.prepareStatement(query)) {
@@ -509,7 +508,7 @@ public class Main {
 
         String query =
                 "UPDATE songs SET is_archived = 0 " +
-                "WHERE id = ? AND is_archived = 1";
+                        "WHERE id = ? AND is_archived = 1";
 
         try (Connection conn = connect();
              PreparedStatement prep = conn.prepareStatement(query)) {
