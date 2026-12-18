@@ -1,4 +1,5 @@
 package com.joysistvi.recordingapp.main;
+
 import java.sql.*;
 
 public class Main {
@@ -20,7 +21,7 @@ public class Main {
         return DriverManager.getConnection(url, username, password);
     }
 
-    public static void viewAllAlbums() {
+    static void viewAllAlbums() {
 
         String query =
                 "SELECT albums.id, albums.name, albums.year, " +
@@ -272,7 +273,7 @@ public class Main {
         }
     }
 
-    public static void viewAllSongs() {
+    static void viewAllSongs() {
 
         String query =
                 "SELECT songs.id, songs.title, songs.genre, songs.length, " +
