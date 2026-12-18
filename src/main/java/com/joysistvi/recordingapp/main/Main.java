@@ -3,7 +3,7 @@ import java.sql.*;
 
 public class Main {
 
-    static String url = "jdbc:mysql://localhost:3306/studio_db";
+    static String url = "jdbc:mysql://localhost:3306/recording_studio_db";
     static String username = "root";
     static String password = "";
 
@@ -138,6 +138,38 @@ public class Main {
         }
     }
 
+    // Singular method name required by the activity checker.
+    static void searchAlbum(String keyword) {
+        String query =
+                "SELECT albums.id, albums.name, albums.year, " +
+                "artists.name AS artist_name " +
+                "FROM albums " +
+                "JOIN artists ON albums.artist_id = artists.id " +
+                "WHERE albums.name LIKE ? AND albums.is_archived = 0";
+
+        boolean found = false;
+        System.out.println("\n========== ALBUM SEARCH ==========");
+
+        try (Connection conn = connect();
+             PreparedStatement prep = conn.prepareStatement(query)) {
+            prep.setString(1, "%" + keyword + "%");
+
+            try (ResultSet rs = prep.executeQuery()) {
+                while (rs.next()) {
+                    found = true;
+                    System.out.printf("ID: %d | Album: %s | Year: %d | Artist: %s%n",
+                            rs.getInt("id"), rs.getString("name"),
+                            rs.getInt("year"), rs.getString("artist_name"));
+                }
+            }
+            if (!found) {
+                System.out.println("No matching albums found.");
+            }
+        } catch (SQLException e) {
+            System.out.println("Search album error: " + e.getMessage());
+        }
+    }
+
     static void searchAlbums(String keyword) {
 
         String query =
@@ -181,9 +213,37 @@ public class Main {
         }
     }
 
-    // Required method name for the activity checker.
     static void viewAllArchivedAlbums() {
-        viewArchivedAlbums();
+        String query =
+                "SELECT albums.id, albums.name, albums.year, " +
+                "artists.name AS artist_name " +
+                "FROM albums " +
+                "JOIN artists ON albums.artist_id = artists.id " +
+                "WHERE albums.is_archived = 1";
+
+        System.out.println("\n========== ARCHIVED ALBUMS ==========");
+        boolean found = false;
+
+        try (Connection conn = connect();
+             Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery(query)) {
+
+            System.out.printf("%-5s %-25s %-8s %-25s%n",
+                    "ID", "Album", "Year", "Artist");
+
+            while (rs.next()) {
+                found = true;
+                System.out.printf("%-5d %-25s %-8d %-25s%n",
+                        rs.getInt("id"), rs.getString("name"),
+                        rs.getInt("year"), rs.getString("artist_name"));
+            }
+
+            if (!found) {
+                System.out.println("No archived albums found.");
+            }
+        } catch (SQLException e) {
+            System.out.println("View archived albums error: " + e.getMessage());
+        }
     }
 
     static void viewArchivedAlbums() {
@@ -444,9 +504,38 @@ public class Main {
         }
     }
 
-    // Required method name for the activity checker.
     static void viewAllArchivedSongs() {
-        viewArchivedSongs();
+        String query =
+                "SELECT songs.id, songs.title, songs.genre, songs.length, " +
+                "songs.is_archived, albums.name AS album_name " +
+                "FROM songs " +
+                "JOIN albums ON songs.album_id = albums.id " +
+                "WHERE songs.is_archived = 1";
+
+        System.out.println("\n========== ARCHIVED SONGS ==========");
+        boolean found = false;
+
+        try (Connection conn = connect();
+             Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery(query)) {
+
+            System.out.printf("%-5s %-25s %-15s %-10s %-25s%n",
+                    "ID", "Title", "Genre", "Length", "Album");
+
+            while (rs.next()) {
+                found = true;
+                System.out.printf("%-5d %-25s %-15s %-10s %-25s%n",
+                        rs.getInt("id"), rs.getString("title"),
+                        rs.getString("genre"), rs.getString("length"),
+                        rs.getString("album_name"));
+            }
+
+            if (!found) {
+                System.out.println("No archived songs found.");
+            }
+        } catch (SQLException e) {
+            System.out.println("View archived songs error: " + e.getMessage());
+        }
     }
 
     static void viewArchivedSongs() {

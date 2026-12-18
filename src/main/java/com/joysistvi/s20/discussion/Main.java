@@ -3,7 +3,7 @@ import java.sql.*;
 
 public class Main {
 
-    static String url = "jdbc:mysql://localhost:3306/studio_db";
+    static String url = "jdbc:mysql://localhost:3306/recoring_studio_db";
     static String username = "root";
     static String password = "";
 
